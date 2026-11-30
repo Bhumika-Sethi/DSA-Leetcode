@@ -11,6 +11,7 @@ Collection of LeetCode questions to ace the coding interview!
 | [0014-longest-common-prefix](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0014-longest-common-prefix) |
 | [0015-3sum](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0015-3sum) |
 | [0018-4sum](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0018-4sum) |
+| [0031-next-permutation](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0031-next-permutation) |
 | [0033-search-in-rotated-sorted-array](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0033-search-in-rotated-sorted-array) |
 | [0034-find-first-and-last-position-of-element-in-sorted-array](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0034-find-first-and-last-position-of-element-in-sorted-array) |
 | [0035-search-insert-position](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0035-search-insert-position) |
@@ -194,6 +195,7 @@ Collection of LeetCode questions to ace the coding interview!
 | [0015-3sum](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0015-3sum) |
 | [0018-4sum](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0018-4sum) |
 | [0019-remove-nth-node-from-end-of-list](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0019-remove-nth-node-from-end-of-list) |
+| [0031-next-permutation](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0031-next-permutation) |
 | [0042-trapping-rain-water](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0042-trapping-rain-water) |
 | [0075-sort-colors](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0075-sort-colors) |
 | [0088-merge-sorted-array](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0088-merge-sorted-array) |
