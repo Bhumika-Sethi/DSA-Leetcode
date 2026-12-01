@@ -1,22 +1,22 @@
 class Solution {
 public:
-    void validParanthesis(int open, int close, string s, int n, vector<string>& ans){
-        if(open==n && close==n){
+    void generateParan(int open, int close, int n, string s, vector<string>& ans){
+        if(close==n){
             ans.push_back(s);
             return;
         }
 
         if(open<n){
-            validParanthesis(open+1,close,s+'(',n,ans);
+            generateParan(open+1,close,n,s+"(",ans);
         }
-        if(close<open){
-            validParanthesis(open,close+1,s+')',n,ans);
+        if(open>close){
+            generateParan(open,close+1,n,s+")",ans);
         }
     }
-
     vector<string> generateParenthesis(int n) {
-     vector<string> ans;
-     validParanthesis(0,0,"",n,ans);
-     return ans;   
+        vector<string> ans;
+        string s = "";
+        generateParan(0,0,n,s,ans);
+        return ans;
     }
 };
