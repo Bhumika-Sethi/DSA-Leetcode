@@ -1,32 +1,35 @@
 class Solution {
 public:
-    void combinationSum(int i, int sum, vector<int>& ds, vector<vector<int>>& ans, int n, vector<int>& candidates, int target){
-        //This was missed causing issue previously. whenever target == sum, at that time only push the answer, no need to deep dive into all elements
-        if(target==sum){
+    void combinationSum(int ind, int n, vector<int>& candidates, int target, vector<int>& ds, vector<vector<int>>& ans){
+        if(target==0){
             ans.push_back(ds);
             return;
         }
-        if(sum>target){
+        if(target<0){
             return;
         }
-        if(i==n){
+        if(ind==n){
             return;
         }
-        for(int ind = i; ind<n; ind++){
-            if(ind!=i && candidates[ind-1]==candidates[ind]){
+        for(int i = ind; i<n; i++){
+            if(i!=ind && candidates[i]==candidates[i-1]){
                 continue;
             }
-            ds.push_back(candidates[ind]);
-            combinationSum(ind+1,sum+candidates[ind],ds,ans,n,candidates,target);
+
+            if(candidates[i]>target){
+                break;
+            }
+            ds.push_back(candidates[i]);
+            combinationSum(i+1,n,candidates,target-candidates[i],ds,ans);
             ds.pop_back();
         }
     }
     vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {
-        vector<int> ds;
-        vector<vector<int>> ans;
-        int sum = 0;
-        sort(candidates.begin(),candidates.end());
-        combinationSum(0,0,ds,ans,candidates.size(),candidates,target);
-        return ans;
+     vector<vector<int>> ans;
+     vector<int> ds;
+     int n = candidates.size();
+     sort(candidates.begin(),candidates.end());
+     combinationSum(0,n,candidates,target,ds,ans);
+     return ans;
     }
 };
