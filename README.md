@@ -232,6 +232,7 @@ Collection of LeetCode questions to ace the coding interview!
 |  |
 | ------- |
 | [0022-generate-parentheses](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0022-generate-parentheses) |
+| [0032-longest-valid-parentheses](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0032-longest-valid-parentheses) |
 | [0042-trapping-rain-water](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0042-trapping-rain-water) |
 | [0044-wildcard-matching](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0044-wildcard-matching) |
 | [0045-jump-game-ii](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0045-jump-game-ii) |
@@ -377,6 +378,7 @@ Collection of LeetCode questions to ace the coding interview!
 |  |
 | ------- |
 | [0020-valid-parentheses](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0020-valid-parentheses) |
+| [0032-longest-valid-parentheses](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0032-longest-valid-parentheses) |
 | [0042-trapping-rain-water](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0042-trapping-rain-water) |
 | [0094-binary-tree-inorder-traversal](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0094-binary-tree-inorder-traversal) |
 | [0144-binary-tree-preorder-traversal](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0144-binary-tree-preorder-traversal) |
@@ -530,6 +532,7 @@ Collection of LeetCode questions to ace the coding interview!
 | [0017-letter-combinations-of-a-phone-number](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0017-letter-combinations-of-a-phone-number) |
 | [0020-valid-parentheses](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0020-valid-parentheses) |
 | [0022-generate-parentheses](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0022-generate-parentheses) |
+| [0032-longest-valid-parentheses](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0032-longest-valid-parentheses) |
 | [0044-wildcard-matching](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0044-wildcard-matching) |
 | [0072-edit-distance](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0072-edit-distance) |
 | [0091-decode-ways](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0091-decode-ways) |
@@ -700,4 +703,5 @@ Collection of LeetCode questions to ace the coding interview!
 |  |
 | ------- |
 | [0022-generate-parentheses](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0022-generate-parentheses) |
+| [0032-longest-valid-parentheses](https://github.com/Bhumika-Sethi/DSA-Leetcode/tree/master/0032-longest-valid-parentheses) |
 <!---LeetCode Topics End-->
