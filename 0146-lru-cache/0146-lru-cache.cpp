@@ -1,96 +1,93 @@
-    class Node{
-     public:
-        int key;
-        int val;
-        Node* next;
-        Node* prev;
-        Node(){
-            prev = NULL;
-            next = NULL;
-        }
-        Node(int keyy, int value){
-            key = keyy;
-            val = value;
-            next = NULL;
-            prev = NULL;
-        }
-    };
+#include<bits/stdc++.h>
+
+class Node{
+    public:
+    Node* next;
+    Node* prev;
+    int val;
+    int key;
+
+     Node(int key, int val){
+        this->key = key;
+        this->val = val;
+        next = NULL;
+        prev = NULL;
+    }
+};
+
 class LRUCache {
 public:
     Node* head;
     Node* tail;
-    map<int,Node*> locator;
-    int cap;
     int cnt = 0;
+    int cap = 0;
+    map<int,Node*> locator;
+
     LRUCache(int capacity) {
+        head = new Node(-1,-1);
+        tail = new Node(-1,-1);
         cap = capacity;
-        head = new Node();
-        tail = new Node();
         head->next = tail;
         head->prev = NULL;
-        tail->prev = head;
         tail->next = NULL;
+        tail->prev = head;
     }
     
     int get(int key) {
-        if(cap==0){
+        if(locator.find(key)==locator.end()){
             return -1;
         }
-        if(locator.find(key)!=locator.end()){
-            Node* requiredNode = locator[key];
-            int value = requiredNode->val;
-            Node* previousNode = requiredNode->prev;
-            Node* nextNode = requiredNode->next;
-            previousNode->next = nextNode;
-            nextNode->prev = previousNode;
-            Node* newNext = head->next;
-            head->next = requiredNode;
-            requiredNode->prev = head;
-            requiredNode->next = newNext;
-            newNext->prev = requiredNode;
-            return value;
-        }
-        else{
-            return -1;
-        }
+        Node* node = locator[key];
+        Node* prevNode = node->prev;
+        Node* nextNode = node->next;
+
+        prevNode->next = nextNode;
+        nextNode->prev = prevNode;
+
+        Node* newNext = head->next;
+        head->next = node;
+        node->next = newNext;
+        newNext->prev = node;
+        node->prev= head;
+        return node->val;
     }
     
     void put(int key, int value) {
-        if(cap==0){
-            return;
-        }
-        if(locator.find(key)!=locator.end()){
-            Node* requiredNode = locator[key];
-            requiredNode->val = value;
-            Node* previousNode = requiredNode->prev;
-            Node* nextNode = requiredNode->next;
-            previousNode->next = nextNode;
-            nextNode->prev = previousNode;
-            Node* newNext = head->next;
-            newNext->prev = requiredNode;
-            requiredNode->next = newNext;
-            requiredNode->prev = head;
-            head->next = requiredNode;
-        }
-        else{
-            Node* newNode = new Node(key,value);
-            locator[key] = newNode;
-            Node* newNext = head->next;
-            newNode->next = newNext;
-            newNode->prev = head;
-            newNext->prev = newNode;
-            head->next = newNode;
+        if(locator.find(key)==locator.end()){
+            Node* node = new Node(key,value);
+            Node* newNode = head->next;
+            head->next =  node;
+            node->prev = head;
+            node->next = newNode;
+            newNode->prev = node;
+            locator[key] = node;
             cnt++;
             if(cnt>cap){
                 Node* toBeRemoved = tail->prev;
-                Node* prevNode = toBeRemoved->prev;
-                prevNode->next = tail;
-                tail->prev = prevNode;
+                Node* newPrev = toBeRemoved->prev;
+                tail->prev = newPrev;
+                newPrev->next = tail;
                 cnt--;
                 locator.erase(toBeRemoved->key);
                 delete toBeRemoved;
             }
         }
+        else{
+            Node* node = locator[key];
+            node->val = value;
+            Node* prevNode = node->prev;
+            Node* nextNode = node->next;
+
+            prevNode->next = nextNode;
+            nextNode->prev = prevNode;
+
+            Node* newNext = head->next;
+            head->next = node;
+            node->next = newNext;
+            newNext->prev = node;
+            node->prev=  head;
+        }
+
     }
 };
 
