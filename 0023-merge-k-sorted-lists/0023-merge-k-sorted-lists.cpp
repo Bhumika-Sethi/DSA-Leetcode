@@ -10,49 +10,28 @@
  */
 class Solution {
 public:
-    ListNode* merge2List(ListNode* l1, ListNode* l2){
+    ListNode* mergeKLists(vector<ListNode*>& lists) {
+        int n = lists.size();
+        if(n==0){
+            return NULL;
+        }
         ListNode* head = new ListNode(-1);
         ListNode* temp = head;
-        while(l1 && l2){
-            if(l1->val<l2->val){
-                temp->next = l1;
-                temp = temp->next;
-                l1 = l1->next;
-            }
-            else{
-                temp->next = l2;
-                temp = temp->next;
-                l2 = l2->next;
+        priority_queue<pair<int,ListNode*>,vector<pair<int,ListNode*>>,greater<pair<int,ListNode*>>> pq;
+        for(int i = 0; i<n; i++){
+            if(lists[i]!=NULL){
+                pq.push({lists[i]->val,lists[i]});
             }
         }
-        while(l1){
-            temp->next = l1;
+        while(!pq.empty()){
+            temp->next = pq.top().second;
             temp = temp->next;
-            l1 = l1->next;
-        }
-        while(l2){
-            temp->next = l2;
-            temp = temp->next;
-            l2 = l2->next;
+            ListNode* node = pq.top().second->next;
+            if(node != NULL){
+                pq.push({node->val,node});
+            }
+            pq.pop();
         }
         return head->next;
-    }
-    ListNode* mergeKLists(vector<ListNode*>& lists) {
-        ListNode* newHead = new ListNode(-1);
-        int n = lists.size();
-        if(lists.size()==0){
-            return nullptr;
-        }
-
-        if(lists.size()==1){
-            return lists[0];
-        }
-
-        newHead = lists[0];
-
-        for(int i = 1; i<n; i++){
-            newHead = merge2List(newHead,lists[i]);
-        }
-        return newHead;
     }
 };
